@@ -1,86 +1,639 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>LYMM × N*RDS — Presentation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>LYMM × N*RDS × DAL — Fayoum</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0a0705;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      position: relative;
+    }
+
+    .presentation-container {
+      width: 100vw;
+      height: 100dvh;
+      position: relative;
+      background: #0a0705;
+      overflow: hidden;
+    }
+
+    /* Background layers */
+    .slide-background {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-gradient {
+      position: absolute;
+      inset: 0;
+    }
+
+    .bg-gradient.dark {
+      background: linear-gradient(135deg, #0a0705 0%, #0f0b07 55%, #0a0705 100%);
+    }
+
+    .bg-gradient.warm {
+      background: linear-gradient(135deg, #0f0a05 0%, #150e06 55%, #0a0705 100%);
+    }
+
+    .bg-gradient.deep {
+      background: linear-gradient(135deg, #050408 0%, #0a0705 55%, #0f0b07 100%);
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      opacity: 0.55;
+    }
+
+    .dunes {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 33%;
+    }
+
+    .horizon-glow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 12rem;
+      background: linear-gradient(to top, rgba(201, 168, 76, 0.08), transparent);
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(0, 0, 0, 0.7) 100%);
+    }
+
+    /* Slide container */
+    .slides-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: translateX(0);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide.slide-enter-right {
+      transform: translateX(100%);
+    }
+
+    .slide.slide-enter-left {
+      transform: translateX(-100%);
+    }
+
+    .slide.active.slide-enter-right,
+    .slide.active.slide-enter-left {
+      transform: translateX(0);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* Cover slide */
+    .cover-slide {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .cover-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    /* Split layout */
+    .split-layout {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 70px 6vw;
+      gap: 4vw;
+      position: relative;
+    }
+
+    .split-text {
+      max-width: 58%;
+      position: relative;
+      z-index: 3;
+    }
+
+    .split-image-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 42%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .split-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    .split-image-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0a0705 2%, rgba(10, 7, 5, 0.15) 32%, transparent 60%);
+    }
+
+    /* Centered layout */
+    .centered-layout {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 8vw;
+    }
+
+    .centered-inner {
+      max-width: 840px;
+      width: 100%;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.85);
+      font-weight: 500;
+      margin-bottom: 12px;
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .goldline {
+      height: 1px;
+      width: 100%;
+      margin: 14px 0;
+      background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.6), transparent);
+    }
+
+    .goldline.left {
+      background: linear-gradient(90deg, rgba(201, 168, 76, 0.6), transparent);
+      width: 60px;
+    }
+
+    .goldline.center {
+      margin-left: auto;
+      margin-right: auto;
+      width: 80px;
+    }
+
+    .slidenum {
+      position: absolute;
+      z-index: 5;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.4);
+      font-family: 'Montserrat', sans-serif;
+      top: 34px;
+      right: 6vw;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      color: #f5efe4;
+    }
+
+    .title-xl {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.05;
+      margin: 10px 0 18px;
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.1s;
+      animation-fill-mode: both;
+    }
+
+    .title-md {
+      font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+      line-height: 1.1;
+      margin: 8px 0 16px;
+    }
+
+    .body-txt {
+      font-size: 14px;
+      max-width: 520px;
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+      animation-fill-mode: both;
+    }
+
+    p, li {
+      color: rgba(255, 255, 255, 0.62);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(245, 239, 228, 0.9);
+      line-height: 1.5;
+      font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+
+    li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: rgba(201, 168, 76, 0.55);
+      font-size: 11px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-left {
+      text-align: left;
+    }
+
+    /* Navigation */
+    .dots {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      z-index: 20;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      transition: all 0.35s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: #c9a84c;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.2);
+      color: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      font-size: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .arrow:hover {
+      border-color: rgba(201, 168, 76, 0.5);
+      color: #c9a84c;
+    }
+
+    .arrow.left {
+      left: 26px;
+    }
+
+    .arrow.right {
+      right: 26px;
+    }
+
+    .tapzone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 33%;
+      z-index: 15;
+      background: transparent;
+      border: none;
+    }
+
+    .tapzone.l {
+      left: 0;
+    }
+
+    .tapzone.r {
+      right: 0;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .split-layout {
+        flex-direction: column;
+        padding: 60px 6vw 40px;
+      }
+
+      .split-text {
+        max-width: 100%;
+      }
+
+      .split-image-wrap {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        opacity: 0.16;
+        z-index: 0;
+      }
+
+      .split-image-fade {
+        background: linear-gradient(180deg, #0a0705 10%, rgba(10, 7, 5, 0.4) 50%, #0a0705 100%);
+      }
+
+      .arrow {
+        display: none;
+      }
+
+      .body-txt {
+        max-width: 100%;
+      }
+
+      .centered-layout {
+        padding: 60px 6vw 40px;
+      }
+
+      .centered-inner {
+        max-width: 100%;
+      }
+
+      .title-xl {
+        font-size: clamp(1.8rem, 6vw, 2.8rem);
+      }
+
+      .slidenum {
+        font-size: 9px;
+        top: 20px;
+        right: 4vw;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .split-layout {
+        padding: 50px 4vw 30px;
+      }
+
+      .centered-layout {
+        padding: 50px 4vw 30px;
+      }
+
+      .eyebrow {
+        font-size: 8px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+
+      li {
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
-<body class="dark">
-  <div id="app">
-    <div class="desert-bg" aria-hidden="true">
-      <svg class="stars" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-      <div class="gold-horizon"></div>
-      <svg class="dunes" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,180 C150,140 300,220 600,200 C900,180 1050,120 1200,160 L1200,300 L0,300 Z" fill="#1a1208"></path>
-        <path d="M0,210 C200,190 350,260 600,240 C850,220 1000,170 1200,200 L1200,300 L0,300 Z" fill="#120d06"></path>
-      </svg>
-      <div class="vignette"></div>
-    </div>
+<body>
+  <div class="presentation-container">
+    <div class="slides-container" id="slidesContainer"></div>
 
-    <main class="slides" id="slides">
-      <!-- Slide 1: Cover image-only -->
-      <section class="slide" data-index="1" aria-label="Slide 1">
-        <img class="cover-img" src="https://ik.imagekit.io/v1yezuvof/E/ners%20logo.png" alt="Cover image"/>
-      </section>
+    <!-- Navigation Arrows - Desktop -->
+    <button class="arrow left" id="prevBtn" aria-label="Previous slide">‹</button>
+    <button class="arrow right" id="nextBtn" aria-label="Next slide">›</button>
 
-      <!-- Slide 2 -->
-      <section class="slide" data-index="2" aria-label="Slide 2">
-        <div class="content split">
-          <div class="text left">
-            <h1 class="title">Two Communities. One Shared Vision.</h1>
+    <!-- Mobile Tap Zones -->
+    <button class="tapzone l" id="tapLeft" aria-label="Previous slide"></button>
+    <button class="tapzone r" id="tapRight" aria-label="Next slide"></button>
 
-            <p>LYMM has built a respected community in Saudi Arabia. N*RDS has spent years building one in Egypt.</p>
+    <!-- Dot Indicators -->
+    <div class="dots" id="dotsContainer"></div>
+  </div>
 
-            <p>This partnership brings both communities together through a carefully curated showcase that introduces LYMM to the Egyptian market while creating meaningful cultural exchange between two of the region's most exciting independent collectives.</p>
+  <script>
+    const IMG = {
+      front: "https://ik.imagekit.io/v1yezuvof/E/ners%20logo.png",
+      back: "https://ik.imagekit.io/v1yezuvof/E/image.png",
+      a: "https://ik.imagekit.io/v1yezuvof/E/d11070e7-8ac8-4093-bf27-5ae3ef01d45b.JPG",
+      b: "https://ik.imagekit.io/v1yezuvof/E/PHOTO-2023-12-21-21-16-11.jpg",
+      c: "https://ik.imagekit.io/v1yezuvof/E/da9e77da-a2a8-4f88-a89e-10ec5c1233c0.JPG",
+      d: "https://ik.imagekit.io/v1yezuvof/E/19c45170-f351-48fc-a232-cfdfa94aef25.JPG",
+      e: "https://ik.imagekit.io/v1yezuvof/E/c4b93ce6-e172-4f56-8c8d-4fbb7033cbfb.JPG",
+      f: "https://ik.imagekit.io/v1yezuvof/E/4c66224a-d6fb-4208-89ff-32f32e6dc86e.JPG",
+      g: "https://ik.imagekit.io/v1yezuvof/E/3d38da92-313d-44da-9554-fa0daea0aaa4.JPG",
+    };
 
-            <p>Together, LYMM, N*RDS and DAL create a collaboration where music becomes the starting point for a broader cultural exchange between Saudi Arabia and Egypt.</p>
+    function generateStars(seed) {
+      let html = '';
+      for (let i = 0; i < 120; i++) {
+        const a = (i * 137.5) % 360;
+        const r = ((i * 53) % 1000) / 1000;
+        const cx = 50 + Math.cos((a * Math.PI) / 180) * r * 48 + (seed % 7);
+        const cy = (((i * 97 + seed * 13) % 1000) / 10);
+        const rad = 0.3 + (((i * 31) % 100) / 100);
+        const op = 0.2 + (((i * 17) % 80) / 100);
+        html += `<circle cx="${cx}%" cy="${cy}%" r="${rad}" fill="#f5efe4" opacity="${op}"/>`;
+      }
+      return html;
+    }
 
-            <blockquote class="pull-quote">"This is more than a festival. It is the beginning of a long term collaboration between two brands that share the same values, vision and passion for independent electronic music culture."</blockquote>
-          </div>
+    const DUNE_PATH = `<path d="M0,180 C150,120 300,160 480,110 C660,60 820,140 1000,90 C1100,65 1150,90 1200,80 L1200,220 L0,220 Z" fill="#1a1208"/>
+      <path d="M0,200 C200,170 380,200 560,160 C760,115 900,190 1200,150 L1200,220 L0,220 Z" fill="#120d06"/>`;
 
-          <div class="media right">
-            <img src="https://ik.imagekit.io/v1yezuvof/E/PHOTO-2023-12-21-21-16-11.jpg" alt="Artists"/>
+    function createBackground(variant = 'dark') {
+      const seed = Math.floor(Math.random() * 9) + 1;
+      return `
+        <div class="slide-background">
+          <div class="bg-gradient ${variant}"></div>
+          <svg class="stars" viewBox="0 0 100 100" preserveAspectRatio="none">
+            ${generateStars(seed)}
+          </svg>
+          <svg class="dunes" viewBox="0 0 1200 220" preserveAspectRatio="none">
+            ${DUNE_PATH}
+          </svg>
+          <div class="horizon-glow"></div>
+          <div class="vignette"></div>
+        </div>
+      `;
+    }
+
+    function createCoverSlide(img, alt) {
+      return `
+        ${createBackground('dark')}
+        <div class="slide-content">
+          <div class="cover-slide">
+            <img src="${img}" alt="${alt}" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#0a0705,#150e06)';">
+            <div class="cover-vignette"></div>
           </div>
         </div>
-      </section>
+      `;
+    }
 
-      <!-- Slide 3 -->
-      <section class="slide" data-index="3" aria-label="Slide 3">
-        <div class="content split">
-          <div class="text left">
-            <h2 class="title">Why Egypt?</h2>
-
-            <p>Egypt continues to be one of the Middle East's most culturally influential destinations, where music, creativity and community naturally intersect.</p>
-
-            <p>It attracts local audiences, regional travelers, expatriates and international visitors, making it an ideal place for brands and collectives looking to expand beyond their home market.</p>
-
-            <h3 class="eyebrow">Introducing LYMM to Egypt</h3>
-            <p>This collaboration creates the opportunity to establish a meaningful presence in Egypt while introducing its artists, identity and community to a new audience through an authentic local platform.</p>
-          </div>
-
-          <div class="media right">
-            <img src="https://ik.imagekit.io/v1yezuvof/E/c4b93ce6-e172-4f56-8c8d-4fbb7033cbfb.JPG" alt="Egypt scene"/>
+    function createSplitSlide(slideNum, eyebrow, title, body, img, extra) {
+      return `
+        ${createBackground('dark')}
+        <div class="slidenum">${String(slideNum).padStart(2, '0')} / 14</div>
+        <div class="slide-content">
+          <div class="split-layout">
+            <div class="split-image-wrap"><img src="${img}" alt=""><div class="split-image-fade"></div></div>
+            <div class="split-text">
+              <div class="eyebrow">${eyebrow}</div>
+              <div class="goldline left"></div>
+              <h1 class="title-xl">${title}</h1>
+              <div class="body-txt">${body}</div>
+              ${extra || ''}
+            </div>
           </div>
         </div>
-      </section>
+      `;
+    }
 
-      <!-- Slide 4 -->
-      <section class="slide" data-index="4" aria-label="Slide 4">
-        <div class="content centered">
-          <h2 class="title">Why Fayoum?</h2>
-          <p class="italic">A Destination Worth Traveling For</p>
+    function createCenteredSlide(slideNum, eyebrow, title, body, variant = 'warm') {
+      return `
+        ${createBackground(variant)}
+        <div class="slidenum">${String(slideNum).padStart(2, '0')} / 14</div>
+        <div class="slide-content">
+          <div class="centered-layout">
+            <div class="centered-inner">
+              <div class="eyebrow text-center">${eyebrow}</div>
+              <div class="goldline center"></div>
+              <h1 class="title-xl text-center">${title}</h1>
+              <div class="body-txt text-center">${body}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
-          <p>Located just outside Cairo, Fayoum is one of Egypt's most remarkable destinations.</p>
+    const slides = [
+      // Slide 1 - Front Cover
+      createCoverSlide(IMG.front, "LYMM x N*RDS x DAL"),
 
-          <p>Its unique combination of nature, culture and heritage transforms the weekend into a complete destination experience rather than simply another music event.</p>
+      // Slide 2 - Two Communities
+      createCenteredSlide(2, 'LYMM × N*RDS × DAL', 'Two Communities. One Shared Vision.', `
+        <div style="max-width: 640px; margin: 0 auto;">
+          <p style="margin-bottom: 16px;">LYMM has built a respected community in Saudi Arabia. N*RDS has spent years building one in Egypt.</p>
+          <p style="margin-bottom: 16px;">This partnership brings both communities together through a carefully curated showcase that introduces LYMM to the Egyptian market while creating meaningful cultural exchange between two of the region's most exciting independent collectives.</p>
+          <p style="margin-bottom: 26px;">Together, LYMM, N*RDS and DAL create a collaboration where music becomes the starting point for a broader cultural exchange between Saudi Arabia and Egypt.</p>
+          <div class="goldline" style="max-width: 120px; margin: 0 auto 22px;"></div>
+          <p class="quote" style="margin: 0 auto;">"This is more than a festival. It is the beginning of a long term collaboration between two brands that share the same values, vision and passion for independent electronic music culture."</p>
+        </div>
+      `, 'deep'),
 
-          <p>Only a short drive from Cairo, it offers a combination of experiences found nowhere else in the country:</p>
+      // Slide 3 - Why Egypt?
+      createSplitSlide(3, 'The Market', 'Why Egypt?', `
+        <p style="margin-bottom: 14px;">Egypt continues to be one of the Middle East's most culturally influential destinations, where music, creativity and community naturally intersect.</p>
+        <p style="margin-bottom: 22px;">It attracts local audiences, regional travelers, expatriates and international visitors, making it an ideal place for brands and collectives looking to expand beyond their home market.</p>
+      `, IMG.a, `
+        <div style="border-left: 1px solid rgba(201, 168, 76, 0.4); padding-left: 16px; margin-top: 6px;">
+          <h3 class="serif" style="font-size: 1.1rem; margin-bottom: 8px; font-style: italic;">Introducing LYMM to Egypt</h3>
+          <p style="max-width: 460px;">This collaboration creates the opportunity to establish a meaningful presence in Egypt while introducing its artists, identity and community to a new audience through an authentic local platform.</p>
+        </div>
+      `),
 
-          <ul class="bullet-list">
+      // Slide 4 - Why Fayoum?
+      createCenteredSlide(4, 'A Destination Worth Traveling For', 'Why Fayoum?', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <p style="margin-bottom: 16px;">Located just outside Cairo, Fayoum is one of Egypt's most remarkable destinations.</p>
+          <p style="margin-bottom: 16px;">Its unique combination of nature, culture and heritage transforms the weekend into a complete destination experience rather than simply another music event.</p>
+          <p style="font-weight: 500; color: #f5efe4; margin-bottom: 12px;">Only a short drive from Cairo, it offers a combination of experiences found nowhere else in the country:</p>
+          <ul style="margin-bottom: 16px;">
             <li>Desert landscapes, ancient sightseeing and towering sand dunes</li>
             <li>Lakes and waterfalls</li>
             <li>Valley of the Whales</li>
@@ -93,284 +646,230 @@
             <li>Authentic farm to table Egyptian cuisine</li>
             <li>A slower and more immersive rhythm of life</li>
           </ul>
-
-          <blockquote class="pull-quote">"People don't only come for the music. They come for the experience."</blockquote>
+          <p class="quote" style="margin-top: 24px;">"People don't only come for the music. They come for the experience."</p>
         </div>
+      `),
 
-        <div class="bg-photo">
-          <img src="https://ik.imagekit.io/v1yezuvof/E/d11070e7-8ac8-4093-bf27-5ae3ef01d45b.JPG" alt="Fayoum landscape"/>
-        </div>
-      </section>
-
-      <!-- Slide 5 -->
-      <section class="slide" data-index="5" aria-label="Slide 5">
-        <div class="content split">
-          <div class="text left">
-            <h2 class="title">About N*RDS</h2>
-            <p class="subtitle">Independent · Curated · Raw · Trusted</p>
-
-            <p>N*RDS is an independent music and cultural platform based in Egypt, creating intimate destination experiences that celebrate electronic music, art, nature and community.</p>
-
-            <p>Hosted in Fayoum, every edition is intentionally designed around quality over quantity, bringing together carefully selected artists, collectives and audiences through authentic experiences rather than conventional festivals.</p>
-
-            <h3>Previous Collaborations</h3>
-            <ul class="compact-list">
+      // Slide 5 - About N*RDS
+      createCenteredSlide(5, 'Independent · Curated · Raw · Trusted', 'About N*RDS', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <p style="margin-bottom: 16px;">N*RDS is an independent music and cultural platform based in Egypt, creating intimate destination experiences that celebrate electronic music, art, nature and community.</p>
+          <p style="margin-bottom: 16px;">Hosted in Fayoum, every edition is intentionally designed around quality over quantity, bringing together carefully selected artists, collectives and audiences through authentic experiences rather than conventional festivals.</p>
+          <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(201, 168, 76, 0.2);">
+            <p style="font-weight: 500; color: #f5efe4; margin-bottom: 12px;">Previous Collaborations</p>
+            <ul style="margin-bottom: 16px;">
               <li>Danube Festival · Berlin</li>
               <li>Brich Events · Italy</li>
               <li>Trou · Lebanon</li>
               <li>KNTC · Lebanon</li>
             </ul>
-
-            <p><strong>Media Partner:</strong> Laselky · Egypt</p>
-
-            <p>Over the past editions, N*RDS has established itself as a trusted regional platform for meaningful collaborations between independent collectives.</p>
+            <p style="font-size: 13px;"><span style="color: rgba(201, 168, 76, 0.85);">Media Partner:</span> Laselky · Egypt</p>
           </div>
-
-          <div class="media right">
-            <img src="https://ik.imagekit.io/v1yezuvof/E/19c45170-f351-48fc-a232-cfdfa94aef25.JPG" alt="N*RDS"/>
-          </div>
+          <p style="margin-top: 16px; font-size: 13px;">Over the past editions, N*RDS has established itself as a trusted regional platform for meaningful collaborations between independent collectives.</p>
         </div>
-      </section>
+      `),
 
-      <!-- Slide 6 -->
-      <section class="slide" data-index="6" aria-label="Slide 6">
-        <div class="content split">
-          <div class="text left">
-            <h2 class="title">What This Partnership Creates</h2>
-
-            <p>This collaboration allows LYMM to:</p>
-
-            <ul class="bullet-list numbered">
-              <li>Launch its first official showcase in Egypt</li>
-              <li>Introduce its artists to a new audience</li>
-              <li>Increase brand awareness within the Egyptian electronic music scene</li>
-              <li>Connect with regional and international visitors</li>
-              <li>Build long term recognition in one of the region's most influential cultural markets</li>
-              <li>Produce premium photo and video content</li>
-              <li>Create new opportunities for future collaborations throughout Egypt</li>
-            </ul>
-
-            <p>Rather than simply participating in a festival, LYMM becomes part of a growing cultural platform with long term potential.</p>
-          </div>
-
-          <div class="media right mosaic">
-            <img src="https://ik.imagekit.io/v1yezuvof/E/4c66224a-d6fb-4208-89ff-32f32e6dc86e.JPG" alt="scene"/>
-            <img src="https://ik.imagekit.io/v1yezuvof/E/3d38da92-313d-44da-9554-fa0daea0aaa4.JPG" alt="scene"/>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 7 -->
-      <section class="slide" data-index="7" aria-label="Slide 7">
-        <div class="content columns-three">
-          <h2 class="title">Working Together</h2>
-          <p class="italic">A True Partnership</p>
-
-          <div class="column">
-            <h3>LYMM</h3>
-            <ul class="compact-list">
-              <li>Curates its artistic identity</li>
-              <li>Represents its artists and community</li>
-              <li>Supports regional marketing</li>
-              <li>Collaborates on the creative direction of the showcase</li>
-            </ul>
-          </div>
-
-          <div class="column">
-            <h3>N*RDS</h3>
-            <ul class="compact-list">
-              <li>Leads local planning</li>
-              <li>Coordinates production</li>
-              <li>Oversees logistics</li>
-              <li>Manages local partnerships</li>
-              <li>Leads on ground execution</li>
-            </ul>
-          </div>
-
-          <div class="column">
-            <h3>Together</h3>
-            <ul class="compact-list">
-              <li>Curate the showcase</li>
-              <li>Build the campaign</li>
-              <li>Deliver a memorable destination experience</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 8 -->
-      <section class="slide" data-index="8" aria-label="Slide 8">
-        <div class="content centered">
-          <h2 class="title">Beyond The Music</h2>
-          <p class="subtitle">Curated by DAL Experiences</p>
-
-          <p>DAL is a cultural collective dedicated to creating meaningful exchanges between Egypt and the world through the five senses.</p>
-
-          <p>Every edition explores the threads that connect different cultures, transforming music, food, conversation, craftsmanship, art and place into one immersive journey.</p>
-
-          <p>Rather than simply attending a festival, guests are invited to experience Egypt through carefully curated moments that celebrate its heritage, creativity and spirit.</p>
-
-          <h4>Programming may include</h4>
-          <ul class="icon-list">
-            <li>Listening sessions</li>
-            <li>Community gatherings</li>
-            <li>Film screenings</li>
-            <li>Talks and Q&amp;A sessions</li>
-            <li>Pottery workshops</li>
-            <li>Curated food experiences</li>
-            <li>Cultural marketplace</li>
-            <li>Recovery experiences</li>
-            <li>Interactive moments that connect visitors with Fayoum, its people and its traditions</li>
+      // Slide 6 - What This Partnership Creates
+      createCenteredSlide(6, 'Strategic Value', 'What This Partnership Creates', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <p style="font-weight: 500; color: #f5efe4; margin-bottom: 12px;">This collaboration allows LYMM to:</p>
+          <ul style="margin-bottom: 16px;">
+            <li>Launch its first official showcase in Egypt</li>
+            <li>Introduce its artists to a new audience</li>
+            <li>Increase brand awareness within the Egyptian electronic music scene</li>
+            <li>Connect with regional and international visitors</li>
+            <li>Build long term recognition in one of the region's most influential cultural markets</li>
+            <li>Produce premium photo and video content</li>
+            <li>Create new opportunities for future collaborations throughout Egypt</li>
           </ul>
-
-          <p>Through DAL, people meet, connect and discover one another beyond borders, language and cultural differences, creating memories that extend far beyond the music.</p>
+          <p style="margin-top: 16px;">Rather than simply participating in a festival, LYMM becomes part of a growing cultural platform with long term potential.</p>
         </div>
+      `),
 
-        <div class="bg-photo">
-          <img src="https://ik.imagekit.io/v1yezuvof/E/19c45170-f351-48fc-a232-cfdfa94aef25.JPG" alt="Pottery workshop"/>
+      // Slide 7 - Working Together
+      createCenteredSlide(7, 'A True Partnership', 'Working Together', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <p style="font-weight: 500; color: #f5efe4; margin-bottom: 16px;">Each collective contributes what it does best.</p>
+          <div style="margin-bottom: 24px;">
+            <p style="font-weight: 500; color: rgba(201, 168, 76, 0.85); font-size: 13px; margin-bottom: 8px;">LYMM</p>
+            <ul><li>Curates its artistic identity</li><li>Represents its artists and community</li><li>Supports regional marketing</li><li>Collaborates on the creative direction of the showcase</li></ul>
+          </div>
+          <div style="margin-bottom: 24px;">
+            <p style="font-weight: 500; color: rgba(201, 168, 76, 0.85); font-size: 13px; margin-bottom: 8px;">N*RDS</p>
+            <ul><li>Leads local planning</li><li>Coordinates production</li><li>Oversees logistics</li><li>Manages local partnerships</li><li>Leads on ground execution</li></ul>
+          </div>
+          <div>
+            <p style="font-weight: 500; color: rgba(201, 168, 76, 0.85); font-size: 13px; margin-bottom: 8px;">Together</p>
+            <ul><li>Curate the showcase</li><li>Build the campaign</li><li>Deliver a memorable destination experience</li></ul>
+          </div>
         </div>
-      </section>
+      `),
 
-      <!-- Slide 9 -->
-      <section class="slide" data-index="9" aria-label="Slide 9">
-        <div class="content split">
-          <div class="text left">
-            <h2 class="title">Marketing &amp; Brand Presence</h2>
-            <p class="subtitle">Not just logos. Actual value.</p>
-
-            <ul class="bullet-list">
-              <li>Collaborative announcement strategy</li>
-              <li>Artist features</li>
-              <li>Storytelling</li>
-              <li>Art direction alignment</li>
-              <li>Instagram collaboration posts</li>
-              <li>Onsite branding, subtle</li>
-              <li>Photo and video coverage</li>
-              <li>Video production with Laselky</li>
-              <li>Community engagement</li>
-              <li>Long term digital assets and post event content library</li>
+      // Slide 8 - Beyond The Music
+      createCenteredSlide(8, 'Curated by DAL Experiences', 'Beyond The Music', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <p style="margin-bottom: 16px;">DAL is a cultural collective dedicated to creating meaningful exchanges between Egypt and the world through the five senses.</p>
+          <p style="margin-bottom: 16px;">Every edition explores the threads that connect different cultures, transforming music, food, conversation, craftsmanship, art and place into one immersive journey.</p>
+          <p style="margin-bottom: 16px;">Rather than simply attending a festival, guests are invited to experience Egypt through carefully curated moments that celebrate its heritage, creativity and spirit.</p>
+          <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(201, 168, 76, 0.2);">
+            <p style="font-weight: 500; color: #f5efe4; margin-bottom: 12px;">Programming may include</p>
+            <ul style="margin-bottom: 16px;">
+              <li>Listening sessions</li><li>Community gatherings</li><li>Film screenings</li><li>Talks and Q&A sessions</li><li>Pottery workshops</li><li>Curated food experiences</li><li>Cultural marketplace</li><li>Recovery experiences</li><li>Interactive moments that connect visitors with Fayoum, its people and its traditions</li>
             </ul>
           </div>
-
-          <div class="media right grid-cards">
-            <img src="https://ik.imagekit.io/v1yezuvof/E/da9e77da-a2a8-4f88-a89e-10ec5c1233c0.JPG" alt="marketing"/>
-            <img src="https://ik.imagekit.io/v1yezuvof/E/3d38da92-313d-44da-9554-fa0daea0aaa4.JPG" alt="marketing"/>
-            <img src="https://ik.imagekit.io/v1yezuvof/E/4c66224a-d6fb-4208-89ff-32f32e6dc86e.JPG" alt="marketing"/>
-          </div>
+          <p style="margin-top: 16px; font-size: 13px;">Through DAL, people meet, connect and discover one another beyond borders, language and cultural differences, creating memories that extend far beyond the music.</p>
         </div>
-      </section>
+      `),
 
-      <!-- Slide 10 -->
-      <section class="slide" data-index="10" aria-label="Slide 10">
-        <div class="content split">
-          <div class="text left">
-            <h2 class="title">Artist Hospitality</h2>
-
-            <ul class="bullet-list">
-              <li>Accommodation in beautiful Tunis Village, located only ten minutes from the festival venue</li>
-              <li>Transportation between Cairo and Fayoum</li>
-              <li>Local transportation throughout the weekend</li>
-              <li>Artist hospitality</li>
-              <li>Artist coordination and local support</li>
-            </ul>
-          </div>
-
-          <div class="media right">
-            <img src="https://ik.imagekit.io/v1yezuvof/E/da9e77da-a2a8-4f88-a89e-10ec5c1233c0.JPG" alt="Tunis Village"/>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 11 -->
-      <section class="slide" data-index="11" aria-label="Slide 11">
-        <div class="content centered">
-          <h2 class="title">Why N*RDS?</h2>
-
-          <p>The strongest collaborations begin with the right partnership. While N*RDS and LYMM share a common musical direction, artistic standards and community driven approach, every market has its own culture, community and way of doing things. Bringing those elements together through a shared creative vision is what creates experiences that genuinely belong, rather than simply take place.</p>
-
-          <p>With years of experience building destination events in Fayoum and collaborating with regional and international collectives, N*RDS brings the local knowledge, trusted relationships and operational expertise needed to confidently bring this collaboration to life in Egypt.</p>
-
-          <h3>Strategy &amp; Creative</h3>
-          <ul class="compact-list">
-            <li>Festival integration</li>
-            <li>Artistic curation &amp; programming</li>
-            <li>Art direction &amp; design</li>
-            <li>Brand integration &amp; on site visibility</li>
-            <li>Marketing strategy</li>
-            <li>Community building &amp; audience development</li>
-          </ul>
-
-          <h3>Local Knowledge &amp; Partnerships</h3>
-          <ul class="compact-list">
-            <li>Local market knowledge</li>
-            <li>Local media &amp; industry relationships</li>
-            <li>Venue sourcing &amp; negotiations</li>
-            <li>Government &amp; local coordination</li>
-            <li>Local partnerships &amp; supplier coordination</li>
-          </ul>
-
-          <h3>Production &amp; Operations</h3>
-          <ul class="compact-list">
-            <li>Production &amp; technical coordination</li>
-            <li>Venue integration &amp; site development</li>
-            <li>Ticketing</li>
-            <li>Staffing</li>
-            <li>Bar sourcing &amp; management</li>
-            <li>Hospitality, accommodation &amp; transportation</li>
-            <li>Artist relations &amp; guest experience</li>
-            <li>Budget management</li>
-            <li>End to end planning &amp; on ground execution</li>
-            <li>All on ground operations</li>
-          </ul>
-
-          <h3>Content &amp; Legacy</h3>
-          <ul class="compact-list">
-            <li>Photography &amp; videography</li>
-            <li>Content creation &amp; post event assets</li>
+      // Slide 9 - Marketing & Brand Presence
+      createCenteredSlide(9, 'Not just logos. Actual value.', 'Marketing & Brand Presence', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <ul>
+            <li>Collaborative announcement strategy</li>
+            <li>Artist features</li>
+            <li>Storytelling</li>
+            <li>Art direction alignment</li>
+            <li>Instagram collaboration posts</li>
+            <li>Onsite branding, subtle</li>
+            <li>Photo and video coverage</li>
+            <li>Video production with Laselky</li>
+            <li>Community engagement</li>
+            <li>Long term digital assets and post event content library</li>
           </ul>
         </div>
-      </section>
+      `),
 
-      <!-- Slide 12 -->
-      <section class="slide" data-index="12" aria-label="Slide 12">
-        <div class="content centered">
-          <h2 class="title">Partnership Framework</h2>
-
-          <p>The objective of this collaboration is to establish LYMM's presence in Egypt through a carefully curated destination showcase while creating long term value for both collectives.</p>
-
-          <h3>Partnership Commitment</h3>
-          <p class="large">USD 8,000 – 10,000</p>
-          <p>Final commitment confirmed based on agreed scope</p>
-
-          <p>This commitment enables the collaboration in its entirety, supporting every aspect outlined throughout this proposal — from artistic integration and destination experience to production, hospitality, marketing, content creation and local execution.</p>
-
-          <h3>Profit Sharing</h3>
-          <p>Following the event, net profits generated through ticket sales will be shared equally between both parties.</p>
-
-          <p class="large">50% LYMM / 50% N*RDS</p>
-
-          <p>As outlined throughout this proposal, DAL Experiences forms part of the overall N*RDS collaboration, enriching the wider festival experience. All related arrangements are incorporated within the N*RDS share.</p>
-
-          <p>We believe this structure creates a balanced partnership where both collectives share the same commitment, responsibility and incentive to deliver a successful event while building a long term relationship beyond a single edition.</p>
-
-          <p>A transparent financial settlement will be shared with both parties following the event.</p>
+      // Slide 10 - Artist Hospitality
+      createCenteredSlide(10, 'Complete Experience', 'Artist Hospitality', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <ul>
+            <li>Accommodation in beautiful Tunis Village, located only ten minutes from the festival venue</li>
+            <li>Transportation between Cairo and Fayoum</li>
+            <li>Local transportation throughout the weekend</li>
+            <li>Artist hospitality</li>
+            <li>Artist coordination and local support</li>
+          </ul>
         </div>
-      </section>
+      `),
 
-      <!-- Slide 13: Back cover image-only -->
-      <section class="slide" data-index="13" aria-label="Slide 13">
-        <img class="cover-img" src="https://ik.imagekit.io/v1yezuvof/E/image.png" alt="Back cover image"/>
-      </section>
+      // Slide 11 - Why N*RDS?
+      createCenteredSlide(11, 'Local Expertise', 'Why N*RDS?', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <p style="margin-bottom: 16px;">The strongest collaborations begin with the right partnership. While N*RDS and LYMM share a common musical direction, artistic standards and community driven approach, every market has its own culture, community and way of doing things. Bringing those elements together through a shared creative vision is what creates experiences that genuinely belong, rather than simply take place.</p>
+          <p style="margin-bottom: 24px;">With years of experience building destination events in Fayoum and collaborating with regional and international collectives, N*RDS brings the local knowledge, trusted relationships and operational expertise needed to confidently bring this collaboration to life in Egypt.</p>
+          <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(201, 168, 76, 0.2);">
+            <div style="margin-bottom: 16px;">
+              <p style="font-weight: 500; color: rgba(201, 168, 76, 0.85); font-size: 13px; margin-bottom: 8px;">Strategy & Creative</p>
+              <ul style="font-size: 12px;"><li>Festival integration</li><li>Artistic curation & programming</li><li>Art direction & design</li><li>Brand integration & on site visibility</li><li>Marketing strategy</li><li>Community building & audience development</li></ul>
+            </div>
+            <div style="margin-bottom: 16px;">
+              <p style="font-weight: 500; color: rgba(201, 168, 76, 0.85); font-size: 13px; margin-bottom: 8px;">Local Knowledge & Partnerships</p>
+              <ul style="font-size: 12px;"><li>Local market knowledge</li><li>Local media & industry relationships</li><li>Venue sourcing & negotiations</li><li>Government & local coordination</li><li>Local partnerships & supplier coordination</li></ul>
+            </div>
+          </div>
+        </div>
+      `),
 
-    </main>
+      // Slide 12 - Partnership Framework
+      createCenteredSlide(12, 'Financial Structure', 'Partnership Framework', `
+        <div style="max-width: 640px; margin: 0 auto; text-align: left;">
+          <p style="margin-bottom: 24px;">The objective of this collaboration is to establish LYMM's presence in Egypt through a carefully curated destination showcase while creating long term value for both collectives.</p>
+          <div style="background: rgba(201, 168, 76, 0.05); border: 1px solid rgba(201, 168, 76, 0.2); padding: 24px; border-radius: 8px; margin-bottom: 24px;">
+            <p style="font-weight: 500; color: rgba(201, 168, 76, 0.85); font-size: 12px; margin-bottom: 8px;">Partnership Commitment</p>
+            <p style="font-size: 18px; font-family: 'Cormorant Garamond', serif; color: #f5efe4; margin-bottom: 12px;">USD 8,000 – 10,000</p>
+            <p style="font-size: 12px; margin-bottom: 12px;">Final commitment confirmed based on agreed scope</p>
+            <p style="font-size: 12px;">This commitment enables the collaboration in its entirety, supporting every aspect outlined throughout this proposal.</p>
+          </div>
+          <div>
+            <p style="font-weight: 500; color: #f5efe4; margin-bottom: 12px;">Profit Sharing</p>
+            <p style="font-size: 12px; margin-bottom: 12px;">Following the event, net profits generated through ticket sales will be shared equally between both parties.</p>
+            <p style="font-size: 18px; font-family: 'Cormorant Garamond', serif; color: rgba(201, 168, 76, 0.85);">50% LYMM / 50% N*RDS</p>
+          </div>
+        </div>
+      `),
 
-    <nav class="controls" aria-hidden="false">
-      <button id="prev" aria-label="Previous slide">‹</button>
-      <div id="dots" class="dots" role="tablist"></div>
-      <button id="next" aria-label="Next slide">›</button>
-    </nav>
-  </div>
+      // Slide 13 - Looking Beyond One Event
+      createCenteredSlide(13, 'The Beginning', 'Looking Beyond One Event', `
+        <div style="max-width: 640px; margin: 0 auto;">
+          <p style="margin-bottom: 16px;">This partnership is not intended as a one off collaboration. It represents the beginning of a long term relationship between independent collectives working together to strengthen cultural exchange between Saudi Arabia and Egypt.</p>
+          <p style="margin-bottom: 24px;">The showcase becomes the first chapter of a broader collaboration with future opportunities to develop artists, communities and experiences across both markets.</p>
+          <div class="goldline" style="max-width: 120px; margin: 0 auto 22px;"></div>
+          <p class="quote" style="margin: 0 auto;">"We believe the strongest collaborations don't end when the music stops. They become the foundation for everything that follows."</p>
+        </div>
+      `),
 
-  <script src="script.js"></script>
+      // Slide 14 - Back Cover
+      createCoverSlide(IMG.back, "LYMM x N*RDS x DAL - Back Cover"),
+    ];
+
+    let currentSlide = 0;
+
+    function renderSlides() {
+      const container = document.getElementById('slidesContainer');
+      container.innerHTML = slides.map((slide, i) => `
+        <div class="slide ${i === 0 ? 'active' : ''}" data-index="${i}">
+          ${slide}
+        </div>
+      `).join('');
+    }
+
+    function renderDots() {
+      const container = document.getElementById('dotsContainer');
+      container.innerHTML = slides.map((_, i) => `
+        <button class="dot ${i === 0 ? 'active' : ''}" data-index="${i}" aria-label="Go to slide ${i + 1}"></button>
+      `).join('');
+
+      document.querySelectorAll('.dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const index = parseInt(dot.dataset.index);
+          goToSlide(index);
+        });
+      });
+    }
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.dot');
+
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active', 'slide-enter-left', 'slide-enter-right');
+        if (i === index) {
+          slide.classList.add('active');
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      const next = (currentSlide + 1) % slides.length;
+      goToSlide(next);
+    }
+
+    function prevSlide() {
+      const prev = (currentSlide - 1 + slides.length) % slides.length;
+      goToSlide(prev);
+    }
+
+    // Event listeners
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    document.getElementById('tapLeft').addEventListener('click', prevSlide);
+    document.getElementById('tapRight').addEventListener('click', nextSlide);
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+    });
+
+    // Initialize
+    renderSlides();
+    renderDots();
+  </script>
 </body>
 </html>
